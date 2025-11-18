@@ -21,4 +21,14 @@ class Player(CircleShape):
     def draw(self, screen):
         Triangle = self.triangle()
         pygame.draw.polygon(screen, "white", Triangle, LINE_WIDTH)
+    def rotate(self, dt):
+        self.rotation += (PLAYER_TURN_SPEED * dt)
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_a]:
+            rotation2 = 0 - dt
+            self.rotate(rotation2)
+        if keys[pygame.K_d]:
+            self.rotate(dt)
         
