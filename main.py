@@ -4,6 +4,8 @@ from logger import log_state
 from player import *
 from asteroid import *
 from asteroidfield import *
+from circleshape import *
+from logger import log_event
 def main():
     pygame.init()
     Clock = pygame.time.Clock()
@@ -24,6 +26,11 @@ def main():
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                return
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game Over!")
                 return
         screen.fill("black")
         updatable.update(dt)
