@@ -2,6 +2,7 @@ from constants import *
 from circleshape import *
 class Player(CircleShape):
     def __init__(self, x, y):
+        pygame.sprite.Sprite.__init__(self, self.containers)
         self.x = x
         self.y = y
         CircleShape(x, y, PLAYER_RADIUS)
